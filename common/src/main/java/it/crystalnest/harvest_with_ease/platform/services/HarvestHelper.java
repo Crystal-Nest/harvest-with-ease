@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -20,7 +20,7 @@ public interface HarvestHelper {
    * @param pos position.
    * @return correct sound type.
    */
-  SoundType getSoundType(ServerLevel level, ServerPlayer player, BlockState crop, BlockPos pos);
+  BlockSoundSet getSounds(ServerLevel level, ServerPlayer player, BlockState crop, BlockPos pos);
 
   /**
    * Returns whether the given item is a hoe.

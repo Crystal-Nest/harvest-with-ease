@@ -23,7 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -226,8 +226,8 @@ public abstract class HarvestHandler {
    * @param pos crop position.
    */
   private static void playSound(ServerLevel level, ServerPlayer player, BlockState crop, BlockPos pos) {
-    SoundType soundType = Services.HARVEST.getSoundType(level, player, crop, pos);
-    level.playSound(null, pos, soundType.getBreakSound(), SoundSource.BLOCKS, soundType.getVolume(), soundType.getPitch());
+    BlockSoundSet sounds = Services.HARVEST.getSounds(level, player, crop, pos);
+    sounds.breakSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, sounds.volume(), sounds.pitch()));
   }
 
   /**

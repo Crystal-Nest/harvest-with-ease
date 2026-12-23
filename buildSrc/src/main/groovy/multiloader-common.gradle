@@ -108,6 +108,7 @@ processResources {
     "fabric_version"               : fabric_version,
     "fabric_loader_version"        : fabric_loader_version,
     "neoforge_version"             : neoforge_version,
+    "neoforge_min_version"         : neoforge_min_version,
     "cobweb_version"               : cobweb_version,
     "fcap_version"                 : fcap_version,
   ]
